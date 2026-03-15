@@ -1,0 +1,1548 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marry Me - විවාහ යෝජනා සේවාව</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --platinum: #E5E4E2;
+            --platinum-dark: #C0C0C0;
+            --primary: #8B4513;
+            --secondary: #D2691E;
+            --accent: #FFD700;
+            --dark: #2C1810;
+            --light: #FFF8DC;
+            --white: #ffffff;
+            --shadow: 0 10px 30px rgba(0,0,0,0.1);
+            --shadow-gold: 0 5px 20px rgba(212,175,55,0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans Sinhala', 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #FFF8DC 0%, #F5E6D3 100%);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            background: linear-gradient(135deg, var(--dark) 0%, #4A2511 100%);
+            padding: 1rem 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--gold);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .whatsapp-btn {
+            background: #25D366;
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(37,211,102,0.3);
+        }
+
+        .whatsapp-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(37,211,102,0.4);
+        }
+
+        /* Hero Section with Cover Photo */
+        .hero {
+            margin-top: 80px;
+            position: relative;
+            min-height: 600px;
+            background: linear-gradient(135deg, #8B4513 0%, #D2691E 50%, #CD853F 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="%23D4AF37" stroke-width="0.5" opacity="0.3"/></svg>');
+            background-size: 100px;
+            opacity: 0.3;
+            animation: float 20s infinite linear;
+        }
+
+        .hero::after {
+            content: '👰🤵';
+            position: absolute;
+            font-size: 8rem;
+            opacity: 0.15;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 1;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); }
+            100% { transform: translateY(-100px) rotate(360deg); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            padding: 2rem;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: var(--gold);
+            color: var(--dark);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow-gold);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            line-height: 1.2;
+        }
+
+        .hero-tagline {
+            font-size: 1.8rem;
+            font-weight: 500;
+            color: var(--accent);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            margin-bottom: 2rem;
+            padding: 1rem;
+            background: rgba(0,0,0,0.3);
+            border-radius: 10px;
+            border-left: 5px solid var(--gold);
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--gold) 0%, #B8860B 100%);
+            color: var(--dark);
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            box-shadow: var(--shadow-gold);
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(212,175,55,0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            border: 2px solid white;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: var(--dark);
+        }
+
+        /* Membership Section */
+        .membership {
+            padding: 5rem 5%;
+            background: white;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--dark);
+            margin-bottom: 1rem;
+        }
+
+        .section-title p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .pricing-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2.5rem;
+            text-align: center;
+            position: relative;
+            transition: all 0.3s;
+            border: 2px solid #eee;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow);
+        }
+
+        .pricing-card.featured {
+            border: 3px solid var(--gold);
+            transform: scale(1.05);
+        }
+
+        .pricing-card.featured:hover {
+            transform: scale(1.05) translateY(-10px);
+        }
+
+        .pricing-card.platinum {
+            border: 3px solid var(--platinum-dark);
+            background: linear-gradient(135deg, #ffffff 0%, #f5f5f5 100%);
+        }
+
+        .plan-badge {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .plan-badge.free {
+            background: #95a5a6;
+            color: white;
+        }
+
+        .plan-badge.gold {
+            background: var(--gold);
+            color: var(--dark);
+        }
+
+        .plan-badge.platinum {
+            background: linear-gradient(135deg, #E5E4E2 0%, #C0C0C0 100%);
+            color: var(--dark);
+            border: 2px solid var(--platinum-dark);
+        }
+
+        .plan-icon {
+            font-size: 3rem;
+            margin: 1rem 0;
+        }
+
+        .pricing-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 1rem 0;
+        }
+
+        .price span {
+            font-size: 1rem;
+            color: #666;
+        }
+
+        .features {
+            list-style: none;
+            margin: 2rem 0;
+            text-align: left;
+        }
+
+        .features li {
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .features li i {
+            color: #27ae60;
+        }
+
+        .features li.not-included {
+            color: #999;
+        }
+
+        .features li.not-included i {
+            color: #e74c3c;
+        }
+
+        /* Search Section */
+        .search-section {
+            padding: 5rem 5%;
+            background: linear-gradient(135deg, var(--light) 0%, #FFE4B5 100%);
+        }
+
+        .search-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .search-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+
+        .form-group select,
+        .form-group input {
+            padding: 1rem;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+
+        .form-group select:focus,
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--gold);
+        }
+
+        .age-range {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .search-btn {
+            grid-column: 1 / -1;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 1.2rem;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+
+        .search-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(139,69,19,0.3);
+        }
+
+        /* Results Section */
+        .results-section {
+            padding: 3rem 5%;
+            background: white;
+            display: none;
+        }
+
+        .results-section.active {
+            display: block;
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .profile-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .profile-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--gold);
+        }
+
+        .profile-card.platinum-card {
+            border: 3px solid var(--platinum-dark);
+            position: relative;
+        }
+
+        .profile-card.platinum-card::before {
+            content: 'PLATINUM';
+            position: absolute;
+            top: 10px;
+            right: -30px;
+            background: linear-gradient(135deg, #E5E4E2 0%, #C0C0C0 100%);
+            color: var(--dark);
+            padding: 0.3rem 2rem;
+            transform: rotate(45deg);
+            font-size: 0.8rem;
+            font-weight: 700;
+            z-index: 10;
+        }
+
+        .profile-card.gold-card {
+            border: 2px solid var(--gold);
+        }
+
+        .profile-image {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, #ddd 0%, #eee 100%);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+
+        .profile-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .profile-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .badge-gold {
+            background: var(--gold);
+            color: var(--dark);
+        }
+
+        .badge-platinum {
+            background: linear-gradient(135deg, #E5E4E2 0%, #C0C0C0 100%);
+            color: var(--dark);
+        }
+
+        .profile-info {
+            padding: 1.5rem;
+        }
+
+        .profile-info h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+
+        .profile-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.5rem;
+            margin: 1rem 0;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .profile-details span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .profile-details i {
+            color: var(--primary);
+            width: 16px;
+        }
+
+        .view-btn {
+            width: 100%;
+            background: var(--primary);
+            color: white;
+            padding: 0.8rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+
+        .view-btn:hover {
+            background: var(--secondary);
+        }
+
+        /* Admin Panel */
+        .admin-panel {
+            padding: 3rem 5%;
+            background: #f8f9fa;
+            display: none;
+        }
+
+        .admin-panel.active {
+            display: block;
+        }
+
+        .admin-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .admin-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .admin-tab {
+            padding: 0.8rem 1.5rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            color: #666;
+            border-radius: 8px;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+
+        .admin-tab.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .admin-content {
+            display: none;
+        }
+
+        .admin-content.active {
+            display: block;
+        }
+
+        .profile-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .photo-upload {
+            grid-column: 1 / -1;
+            border: 3px dashed #ddd;
+            padding: 2rem;
+            text-align: center;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .photo-upload:hover {
+            border-color: var(--gold);
+            background: var(--light);
+        }
+
+        .photo-upload i {
+            font-size: 3rem;
+            color: #ddd;
+            margin-bottom: 1rem;
+        }
+
+        .submit-btn {
+            grid-column: 1 / -1;
+            background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+            color: white;
+            padding: 1rem;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(39,174,96,0.3);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 3rem 5%;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        .footer-contact {
+            margin: 2rem 0;
+        }
+
+        .footer-contact a {
+            color: #25D366;
+            text-decoration: none;
+            font-size: 1.5rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-bottom {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #aaa;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--dark);
+                flex-direction: column;
+                padding: 1rem;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero-tagline {
+                font-size: 1.2rem;
+            }
+
+            .pricing-card.featured {
+                transform: none;
+            }
+
+            .pricing-card.featured:hover {
+                transform: translateY(-10px);
+            }
+
+            .search-form {
+                grid-template-columns: 1fr;
+            }
+
+            .age-range {
+                grid-template-columns: 1fr;
+            }
+
+            .admin-tabs {
+                flex-direction: column;
+            }
+        }
+
+        /* Animations */
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Loading Spinner */
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .loading.active {
+            display: block;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid var(--gold);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Success Message */
+        .success-msg {
+            display: none;
+            background: #d4edda;
+            color: #155724;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            border-left: 5px solid #28a745;
+        }
+
+        .success-msg.active {
+            display: block;
+        }
+
+        /* Table Styles */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        .data-table th,
+        .data-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        .data-table th {
+            background: var(--light);
+            font-weight: 600;
+        }
+
+        .data-table tr:hover {
+            background: #f8f9fa;
+        }
+
+        .action-btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .delete-btn {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .delete-btn:hover {
+            background: #c0392b;
+        }
+
+        .edit-btn {
+            background: #3498db;
+            color: white;
+            margin-right: 0.5rem;
+        }
+
+        .edit-btn:hover {
+            background: #2980b9;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <i class="fas fa-ring"></i>
+                Marry Me
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">මුල් පිටුව</a></li>
+                <li><a href="#search">සොයන්න</a></li>
+                <li><a href="#membership">සාමාජිකත්වය</a></li>
+                <li><a href="#" onclick="toggleAdmin(); return false;">පරිපාලනය</a></li>
+            </ul>
+            <a href="https://wa.me/94782740199" class="whatsapp-btn" target="_blank">
+                <i class="fab fa-whatsapp"></i>
+                0782740199
+            </a>
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i class="fas fa-heart"></i> විශ්වසනීය විවාහ යෝජනා සේවාව
+            </div>
+            <h1>ඔබගේ ජීවන සහකරුවා සොයා ගන්න</h1>
+            <div class="hero-tagline">
+                "ඔබගේ ස්වයංවර යෝජනාව අපගේ ඩිජිටල් අවකාශයේ කැටපත් කරන්න"
+            </div>
+            <div class="hero-buttons">
+                <a href="#search" class="btn-primary">
+                    <i class="fas fa-search"></i> යෝජනා සොයන්න
+                </a>
+                <a href="#membership" class="btn-secondary">
+                    <i class="fas fa-crown"></i> සාමාජිකත්වය
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Membership Section -->
+    <section class="membership" id="membership">
+        <div class="section-title">
+            <h2>සාමාජික කාණ්ඩ</h2>
+            <p>ඔබගේ අවශ්‍යතාවයට ගැලපෙන සේවාව තෝරා ගන්න</p>
+        </div>
+        <div class="pricing-grid">
+            <!-- Free Plan -->
+            <div class="pricing-card">
+                <div class="plan-badge free">FREE</div>
+                <div class="plan-icon">🌟</div>
+                <h3>නොමිලේ</h3>
+                <div class="price">Rs. 0<span>/මාසික</span></div>
+                <ul class="features">
+                    <li><i class="fas fa-check"></i> මාසික යෝජනා 3ක්</li>
+                    <li><i class="fas fa-check"></i> මූලික ප්‍රොෆයිල් පෙන්වීම</li>
+                    <li><i class="fas fa-check"></i> සාමාන්‍ය සෙවුම් පහසුකම</li>
+                    <li class="not-included"><i class="fas fa-times"></i> WhatsApp ගෘප් සේවාව</li>
+                    <li class="not-included"><i class="fas fa-times"></i> ප්‍රමුඛතා පෙන්වීම</li>
+                </ul>
+                <button class="btn-primary" style="width: 100%;">ලියාපදිංචි වන්න</button>
+            </div>
+
+            <!-- Gold Plan -->
+            <div class="pricing-card featured">
+                <div class="plan-badge gold">GOLD</div>
+                <div class="plan-icon">👑</div>
+                <h3>ගෝල්ඩ්</h3>
+                <div class="price">Rs. 2,500<span>/මාසික</span></div>
+                <ul class="features">
+                    <li><i class="fas fa-check"></i> මාසික යෝජනා 10ක්</li>
+                    <li><i class="fas fa-check"></i> GOLD ලාංඡනය සහිත ප්‍රොෆයිල්</li>
+                    <li><i class="fas fa-check"></i> උසස් සෙවුම් පහසුකම්</li>
+                    <li><i class="fas fa-check"></i> වේගවත් ප්‍රතිචාර</li>
+                    <li class="not-included"><i class="fas fa-times"></i> WhatsApp ගෘප් සේවාව</li>
+                </ul>
+                <button class="btn-primary" style="width: 100%;">ලියාපදිංචි වන්න</button>
+            </div>
+
+            <!-- Platinum Plan -->
+            <div class="pricing-card platinum">
+                <div class="plan-badge platinum">PLATINUM</div>
+                <div class="plan-icon">💎</div>
+                <h3>ප්ලැටිනම්</h3>
+                <div class="price">Rs. 5,000<span>/මාසික</span></div>
+                <ul class="features">
+                    <li><i class="fas fa-check"></i> මාසික යෝජනා 25ක්</li>
+                    <li><i class="fas fa-check"></i> PLATINUM ලාංඡනය සහිත ප්‍රොෆයිල්</li>
+                    <li><i class="fas fa-check"></i> සෙවුම් ප්‍රතිඵලවල ඉහළින්ම පෙන්වීම</li>
+                    <li><i class="fas fa-check"></i> <strong>WhatsApp ගෘප් සේවාව</strong></li>
+                    <li><i class="fas fa-check"></i> සතිය පුරා යෝජනා ලබා ගැනීම</li>
+                    <li><i class="fas fa-check"></i> ඉතා ඉක්මන් ප්‍රතිචාර</li>
+                </ul>
+                <button class="btn-primary" style="width: 100%; background: linear-gradient(135deg, #C0C0C0 0%, #808080 100%);">
+                    ලියාපදිංචි වන්න
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search Section -->
+    <section class="search-section" id="search">
+        <div class="section-title">
+            <h2>උසස් සෙවුම් පහසුකම</h2>
+            <p>ඔබගේ සුදුසුකම් අනුව යෝජනා සොයන්න</p>
+        </div>
+        <div class="search-container">
+            <form class="search-form" onsubmit="handleSearch(event)">
+                <div class="form-group">
+                    <label><i class="fas fa-users"></i> කුලය</label>
+                    <select id="caste">
+                        <option value="">සියලුම</option>
+                        <option value="ගොවි">ගොවි</option>
+                        <option value="කරාව">කරාව</option>
+                        <option value="සලාගම">සලාගම</option>
+                        <option value="දුරාව">දුරාව</option>
+                        <option value="බේරව">බේරව</option>
+                        <option value="වහුම්පුර">වහුම්පුර</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-pray"></i> ආගම</label>
+                    <select id="religion">
+                        <option value="">සියලුම</option>
+                        <option value="බෞද්ධ">බෞද්ධ</option>
+                        <option value="කතෝලික">කතෝලික</option>
+                        <option value="හින්දු">හින්දු</option>
+                        <option value="ඉස්ලාම්">ඉස්ලාම්</option>
+                        <option value="ක්‍රිස්තියානි">ක්‍රිස්තියානි</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-briefcase"></i> රැකියාව</label>
+                    <select id="job">
+                        <option value="">සියලුම</option>
+                        <option value="රජයේ">රජයේ රැකියා</option>
+                        <option value="පෞද්ගලික">පෞද්ගලික අංශය</option>
+                        <option value="ව්‍යාපාරික">ව්‍යාපාරික</option>
+                        <option value="IT">IT ක්ෂේත්‍රය</option>
+                        <option value="ඉංජිනේරු">ඉංජිනේරු</option>
+                        <option value="වෛද්‍ය">වෛද්‍ය</option>
+                        <option value="ගුරු">ගුරු</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-birthday-cake"></i> වයස් පරාසය</label>
+                    <div class="age-range">
+                        <input type="number" id="ageFrom" placeholder="18" min="18" max="80">
+                        <input type="number" id="ageTo" placeholder="50" min="18" max="80">
+                    </div>
+                </div>
+                <button type="submit" class="search-btn">
+                    <i class="fas fa-search"></i> සොයන්න
+                </button>
+            </form>
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <p>යෝජනා සොයමින්...</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results Section -->
+    <section class="results-section" id="results">
+        <div class="section-title">
+            <h2>සෙවුම් ප්‍රතිඵල</h2>
+            <p id="resultCount"></p>
+        </div>
+        <div class="results-grid" id="resultsGrid">
+            <!-- Results will be populated by JavaScript -->
+        </div>
+    </section>
+
+    <!-- Admin Panel -->
+    <section class="admin-panel" id="adminPanel">
+        <div class="admin-container">
+            <h2 style="margin-bottom: 1.5rem; color: var(--dark);">
+                <i class="fas fa-cog"></i> පරිපාලන පැනලය
+            </h2>
+            
+            <div class="success-msg" id="successMsg">
+                <i class="fas fa-check-circle"></i> ප්‍රොෆයිලය සාර්ථකව එකතු කරන ලදී!
+            </div>
+
+            <div class="admin-tabs">
+                <button class="admin-tab active" onclick="switchTab('add')">නව ප්‍රොෆයිල් එකතු කිරීම</button>
+                <button class="admin-tab" onclick="switchTab('manage')">ප්‍රොෆයිල් කළමනාකරණය</button>
+                <button class="admin-tab" onclick="switchTab('photos')">ඡායාරූප කළමනාකරණය</button>
+            </div>
+
+            <div class="admin-content active" id="tab-add">
+                <form class="profile-form" onsubmit="handleAddProfile(event)">
+                    <div class="form-group">
+                        <label>සම්පූර්ණ නම</label>
+                        <input type="text" id="adminName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>ලිංගය</label>
+                        <select id="adminGender" required>
+                            <option value="පුරුෂ">පුරුෂ</option>
+                            <option value="ස්ත්‍රී">ස්ත්‍රී</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>වයස</label>
+                        <input type="number" id="adminAge" required min="18" max="80">
+                    </div>
+                    <div class="form-group">
+                        <label>කුලය</label>
+                        <select id="adminCaste" required>
+                            <option value="ගොවි">ගොවි</option>
+                            <option value="කරාව">කරාව</option>
+                            <option value="සලාගම">සලාගම</option>
+                            <option value="දුරාව">දුරාව</option>
+                            <option value="බේරව">බේරව</option>
+                            <option value="වහුම්පුර">වහුම්පුර</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>ආගම</label>
+                        <select id="adminReligion" required>
+                            <option value="බෞද්ධ">බෞද්ධ</option>
+                            <option value="කතෝලික">කතෝලික</option>
+                            <option value="හින්දු">හින්දු</option>
+                            <option value="ඉස්ලාම්">ඉස්ලාම්</option>
+                            <option value="ක්‍රිස්තියානි">ක්‍රිස්තියානි</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>රැකියාව</label>
+                        <input type="text" id="adminJob" required>
+                    </div>
+                    <div class="form-group">
+                        <label>සාමාජික කාණ්ඩය</label>
+                        <select id="adminPlan" required>
+                            <option value="free">FREE</option>
+                            <option value="gold">GOLD</option>
+                            <option value="platinum">PLATINUM</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>දුරකථන අංකය</label>
+                        <input type="tel" id="adminPhone" required>
+                    </div>
+                    <div class="form-group" style="grid-column: 1 / -1;">
+                        <label>විස්තරාත්මක තොරතුරු</label>
+                        <textarea id="adminDetails" rows="3" style="width: 100%; padding: 1rem; border: 2px solid #ddd; border-radius: 10px; font-family: inherit;"></textarea>
+                    </div>
+                    <div class="photo-upload" onclick="document.getElementById('photoInput').click()">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <h3>ඡායාරූප උඩුගත කිරීමට ක්ලික් කරන්න</h3>
+                        <p>JPEG, PNG ආකාරවලට සහය දක්වයි</p>
+                        <input type="file" id="photoInput" accept="image/*" style="display: none;" onchange="handlePhotoUpload(this)">
+                    </div>
+                    <div id="photoPreview" style="grid-column: 1 / -1; display: none;">
+                        <img id="previewImg" style="max-width: 200px; border-radius: 10px; margin-top: 1rem;">
+                    </div>
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-save"></i> ප්‍රොෆයිල් සුරකින්න
+                    </button>
+                </form>
+            </div>
+
+            <div class="admin-content" id="tab-manage">
+                <div id="manageProfiles">
+                    <p style="text-align: center; color: #666; padding: 2rem;">
+                        ප්‍රොෆයිල් ලැයිස්තුව loading වෙමින්...
+                    </p>
+                </div>
+            </div>
+
+            <div class="admin-content" id="tab-photos">
+                <div style="text-align: center; padding: 2rem;">
+                    <i class="fas fa-images" style="font-size: 3rem; color: #ddd; margin-bottom: 1rem;"></i>
+                    <p>ඡායාරූප කළමනාකරණ පද්ධතිය</p>
+                    <p style="color: #999; margin-top: 1rem;">ඡායාරූප උඩුගත කිරීම, මකා දැමීම සහ කවර් පොටෝ තේරීම</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <i class="fas fa-ring"></i> Marry Me
+            </div>
+            <p>ඔබගේ ජීවන සහකරුවා සොයා ගැනීමට විශ්වසනීයම ස්ථානය</p>
+            
+            <div class="footer-contact">
+                <a href="https://wa.me/94782740199" target="_blank">
+                    <i class="fab fa-whatsapp"></i>
+                    WhatsApp: 0782740199
+                </a>
+            </div>
+
+            <div style="margin: 2rem 0;">
+                <p style="margin-bottom: 1rem;">PLATINUM සාමාජිකයින් සඳහා WhatsApp ගෘප් සේවාව</p>
+                <p style="font-size: 0.9rem; color: #aaa;">
+                    සතිය පුරා උඩුගත වන නවතම යෝජනා සෘජුවම ඔබගේ දුරකථනයට
+                </p>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Marry Me. සියලුම හිමිකම් ඇවිරිණි.</p>
+                <p style="margin-top: 0.5rem; font-size: 0.9rem;">
+                    Excel Data Bank ආයතනයේ සේවාවක්
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Sample Data
+        let profiles = [
+            {
+                id: 1,
+                name: "සමන් කුමාර",
+                gender: "පුරුෂ",
+                age: 28,
+                caste: "ගොවි",
+                religion: "බෞද්ධ",
+                job: "ඉංජිනේරු",
+                plan: "platinum",
+                phone: "0712345678",
+                image: null,
+                details: "කොළඹ පදිංචි, විදේශගත රැකියාවක් කරයි"
+            },
+            {
+                id: 2,
+                name: "නදීෂා පෙරේරා",
+                gender: "ස්ත්‍රී",
+                age: 25,
+                caste: "කරාව",
+                religion: "කතෝලික",
+                job: "ගුරු",
+                plan: "gold",
+                phone: "0723456789",
+                image: null,
+                details: "ගාල්ල පදිංචි, රජයේ ගුරුවරියක්"
+            },
+            {
+                id: 3,
+                name: "කසුන් ජයසුන්දර",
+                gender: "පුරුෂ",
+                age: 30,
+                caste: "සලාගම",
+                religion: "බෞද්ධ",
+                job: "ව්‍යාපාරික",
+                plan: "free",
+                phone: "0734567890",
+                image: null,
+                details: "මහනුවර පදිංචි, සුළු ව්‍යාපාරයක් කරයි"
+            },
+            {
+                id: 4,
+                name: "අමලි ගුණවර්ධන",
+                gender: "ස්ත්‍රී",
+                age: 26,
+                caste: "දුරාව",
+                religion: "බෞද්ධ",
+                job: "වෛද්‍ය",
+                plan: "platinum",
+                phone: "0745678901",
+                image: null,
+                details: "පේරාදෙණිය රෝහලේ වෛද්‍යවරියක්"
+            },
+            {
+                id: 5,
+                name: "රවීන්ද්‍ර සිල්වා",
+                gender: "පුරුෂ",
+                age: 32,
+                caste: "ගොවි",
+                religion: "කතෝලික",
+                job: "IT",
+                plan: "gold",
+                phone: "0756789012",
+                image: null,
+                details: "කොළඹ IT කම්පැනියක සේවය කරයි"
+            },
+            {
+                id: 6,
+                name: "තුෂාරි ප්‍රනාන්දු",
+                gender: "ස්ත්‍රී",
+                age: 24,
+                caste: "බේරව",
+                religion: "හින්දු",
+                job: "පෞද්ගලික",
+                plan: "free",
+                phone: "0767890123",
+                image: null,
+                details: "යාපනය පදිංචි, බැංකුවක සේවය කරයි"
+            }
+        ];
+
+        // Search Functionality
+        function handleSearch(e) {
+            e.preventDefault();
+            
+            const caste = document.getElementById('caste').value;
+            const religion = document.getElementById('religion').value;
+            const job = document.getElementById('job').value;
+            const ageFrom = parseInt(document.getElementById('ageFrom').value) || 18;
+            const ageTo = parseInt(document.getElementById('ageTo').value) || 80;
+
+            // Show loading
+            document.getElementById('loading').classList.add('active');
+            document.getElementById('results').classList.remove('active');
+
+            // Simulate search delay
+            setTimeout(() => {
+                const filtered = profiles.filter(p => {
+                    return (!caste || p.caste === caste) &&
+                           (!religion || p.religion === religion) &&
+                           (!job || p.job.includes(job)) &&
+                           (p.age >= ageFrom && p.age <= ageTo);
+                });
+
+                displayResults(filtered);
+                document.getElementById('loading').classList.remove('active');
+                document.getElementById('results').classList.add('active');
+                document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
+            }, 1000);
+        }
+
+        function displayResults(results) {
+            const grid = document.getElementById('resultsGrid');
+            const countText = document.getElementById('resultCount');
+            
+            countText.textContent = `${results.length} ක් සොයා ගන්නා ලදී`;
+            
+            if (results.length === 0) {
+                grid.innerHTML = `
+                    <div style="grid-column: 1 / -1; text-align: center; padding: 3rem;">
+                        <i class="fas fa-search" style="font-size: 3rem; color: #ddd; margin-bottom: 1rem;"></i>
+                        <p>සෙවුමට ගැලපෙන යෝජනා හමු නොවීය</p>
+                    </div>
+                `;
+                return;
+            }
+
+            // Sort: Platinum first, then Gold, then Free
+            results.sort((a, b) => {
+                const planOrder = { platinum: 0, gold: 1, free: 2 };
+                return planOrder[a.plan] - planOrder[b.plan];
+            });
+
+            grid.innerHTML = results.map(profile => `
+                <div class="profile-card ${profile.plan}-card fade-in">
+                    <div class="profile-image">
+                        ${profile.image ? `<img src="${profile.image}" alt="${profile.name}">` : 
+                          (profile.gender === 'පුරුෂ' ? '👨' : '👩')}
+                        ${profile.plan !== 'free' ? `<span class="profile-badge badge-${profile.plan}">${profile.plan.toUpperCase()}</span>` : ''}
+                    </div>
+                    <div class="profile-info">
+                        <h3>${profile.name}</h3>
+                        <div class="profile-details">
+                            <span><i class="fas fa-user"></i> ${profile.gender}</span>
+                            <span><i class="fas fa-birthday-cake"></i> ${profile.age} වසර</span>
+                            <span><i class="fas fa-users"></i> ${profile.caste}</span>
+                            <span><i class="fas fa-pray"></i> ${profile.religion}</span>
+                            <span><i class="fas fa-briefcase"></i> ${profile.job}</span>
+                            <span><i class="fas fa-map-marker-alt"></i> ශ්‍රී ලංකාව</span>
+                        </div>
+                        <button class="view-btn" onclick="contactProfile('${profile.name}', '${profile.phone}')">
+                            <i class="fab fa-whatsapp"></i> WhatsApp කතාබහ
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function contactProfile(name, phone) {
+            const message = `මම Marry Me වෙබ් අඩවියෙන් ${name} ගේ යෝජනාව ගැන විමසීමට කැමතියි`;
+            window.open(`https://wa.me/94${phone.substring(1)}?text=${encodeURIComponent(message)}`, '_blank');
+        }
+
+        // Admin Panel Functions
+        function toggleAdmin() {
+            const panel = document.getElementById('adminPanel');
+            panel.classList.toggle('active');
+            if (panel.classList.contains('active')) {
+                panel.scrollIntoView({ behavior: 'smooth' });
+                loadManageProfiles();
+            }
+            return false;
+        }
+
+        function switchTab(tab) {
+            // Update buttons
+            const buttons = document.querySelectorAll('.admin-tab');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            // Update content
+            document.querySelectorAll('.admin-content').forEach(content => content.classList.remove('active'));
+            document.getElementById(`tab-${tab}`).classList.add('active');
+            
+            if (tab === 'manage') loadManageProfiles();
+        }
+
+        function handlePhotoUpload(input) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('previewImg').src = e.target.result;
+                    document.getElementById('photoPreview').style.display = 'block';
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        function handleAddProfile(e) {
+            e.preventDefault();
+            
+            const newProfile = {
+                id: profiles.length + 1,
+                name: document.getElementById('adminName').value,
+                gender: document.getElementById('adminGender').value,
+                age: parseInt(document.getElementById('adminAge').value),
+                caste: document.getElementById('adminCaste').value,
+                religion: document.getElementById('adminReligion').value,
+                job: document.getElementById('adminJob').value,
+                plan: document.getElementById('adminPlan').value,
+                phone: document.getElementById('adminPhone').value,
+                details: document.getElementById('adminDetails').value,
+                image: document.getElementById('previewImg').src || null
+            };
+            
+            profiles.push(newProfile);
+            
+            // Show success message
+            const successMsg = document.getElementById('successMsg');
+            successMsg.classList.add('active');
+            setTimeout(() => successMsg.classList.remove('active'), 3000);
+            
+            // Reset form
+            e.target.reset();
+            document.getElementById('photoPreview').style.display = 'none';
+        }
+
+        function loadManageProfiles() {
+            const container = document.getElementById('manageProfiles');
+            if (profiles.length === 0) {
+                container.innerHTML = '<p style="text-align: center;">ප්‍රොෆයිල් නැත</p>';
+                return;
+            }
+            
+            container.innerHTML = `
+                <div style="overflow-x: auto;">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>නම</th>
+                                <th>කාණ්ඩය</th>
+                                <th>කුලය</th>
+                                <th>රැකියාව</th>
+                                <th style="text-align: center;">ක්‍රියා</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${profiles.map(p => `
+                                <tr>
+                                    <td>${p.name}</td>
+                                    <td>
+                                        <span style="background: ${p.plan === 'platinum' ? 'linear-gradient(135deg, #E5E4E2 0%, #C0C0C0 100%)' : p.plan === 'gold' ? 'var(--gold)' : '#95a5a6'}; 
+                                                     color: ${p.plan === 'free' ? 'white' : 'var(--dark)'}; 
+                                                     padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.85rem; font-weight: 600;">
+                                            ${p.plan.toUpperCase()}
+                                        </span>
+                                    </td>
+                                    <td>${p.caste}</td>
+                                    <td>${p.job}</td>
+                                    <td style="text-align: center;">
+                                        <button class="action-btn edit-btn" onclick="editProfile(${p.id})">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="action-btn delete-btn" onclick="deleteProfile(${p.id})">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+        }
+
+        function deleteProfile(id) {
+            if (confirm('ඔබට මෙම ප්‍රොෆයිලය මකා දැමීමට අවශ්‍යද?')) {
+                profiles = profiles.filter(p => p.id !== id);
+                loadManageProfiles();
+            }
+        }
+
+        function editProfile(id) {
+            const profile = profiles.find(p => p.id === id);
+            if (profile) {
+                // Populate form with existing data
+                document.getElementById('adminName').value = profile.name;
+                document.getElementById('adminGender').value = profile.gender;
+                document.getElementById('adminAge').value = profile.age;
+                document.getElementById('adminCaste').value = profile.caste;
+                document.getElementById('adminReligion').value = profile.religion;
+                document.getElementById('adminJob').value = profile.job;
+                document.getElementById('adminPlan').value = profile.plan;
+                document.getElementById('adminPhone').value = profile.phone;
+                document.getElementById('adminDetails').value = profile.details || '';
+                
+                // Switch to add tab
+                switchTab('add');
+                document.querySelector('.admin-tab').click();
+            }
+        }
+
+        function toggleMobileMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#') {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                }
+            });
+        });
+
+        // Initialize with all profiles
+        window.addEventListener('load', () => {
+            displayResults(profiles);
+        });
+    </script>
+
+</body>
+</html>
